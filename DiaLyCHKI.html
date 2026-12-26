@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Địa lí 8 – Cuối HK1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#16263d;--line:#c9d6e4;--blue:#1f5fbf;--ok:#127a4b;--okb:#e0f4e9;--no:#b4232f;--nob:#fbe6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2a;--card:#182538;--ink:#e6edf7;--line:#33465f;--blue:#7fb0ff;--ok:#6fd6a4;--okb:#133b2c;--no:#ff98a0;--nob:#46202a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main,.in{max-width:760px;margin:auto;padding:0 14px}
+h1{font-size:1.55rem;line-height:1.3;margin:22px 0 10px}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--line);padding:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-weight:600;margin-right:8px}.g{color:var(--ok)}.r{color:var(--no)}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue)}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--card);font-weight:600}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:14px 0}
+#map button{padding:4px 0}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}
+.no{background:var(--nob)!important;border-color:var(--no)!important}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;scroll-margin-top:120px}
+article h3{font-size:1rem;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin:7px 0}
+.opt:disabled{cursor:default;opacity:1}
+.ex{border-left:4px solid var(--blue);padding:2px 0 2px 12px;margin-top:12px}
+img{max-width:100%;border-radius:8px;margin-bottom:8px}
+h2{font-size:1.1rem;margin:24px 0 0}
+/* iPhone 11 trở lên */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px);overflow-wrap:break-word}
+header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+main,.in{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#map{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+article{scroll-margin-top:var(--head,120px)}
+.opt{align-items:flex-start;padding:10px 12px}
+.opt span{flex:1;min-width:0}
+@media(max-width:600px){
+h1{font-size:1.35rem;margin-top:16px}
+#stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px;font-size:.82rem;margin-bottom:6px}
+.stat{margin:0;white-space:nowrap}
+#stats+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+#stats+.row button{padding:4px;font-size:.8rem;line-height:1.3}
+article{padding:14px 12px}
+}
+/* ===== RESPONSIVE iPhone 11 trở lên (chiều dọc) ===== */
+/* 375px: 11 Pro, 12 mini, 13 mini */
+@media(max-width:389px){
+body{font-size:15px}
+#map{grid-template-columns:repeat(6,1fr)}
+#stats{font-size:.76rem}
+#stats+.row button{font-size:.74rem}
+}
+/* 390–413px: 12, 13, 14, 15, 16, 17 và các bản Pro */
+@media(min-width:390px) and (max-width:413px){
+body{font-size:16px}
+#map{grid-template-columns:repeat(7,1fr)}
+}
+/* 414px trở lên: 11, 11 Pro Max, các bản Plus, Pro Max, Air */
+@media(min-width:414px) and (max-width:600px){
+body{font-size:17px}
+#map{grid-template-columns:repeat(8,1fr)}
+#stats{font-size:.84rem}
+}
+/* xoay ngang: thanh điểm cuộn theo trang để không che câu hỏi */
+@media(orientation:landscape) and (max-height:500px){
+header{position:static}
+article{scroll-margin-top:8px}
+}
+</style></head><body>
+<header><div class="in"><div class="row" id="stats" aria-live="polite"></div>
+<div class="row"><button id="all">Làm bài (20 câu)</button><button id="rev"></button><button id="reset">Làm lại từ đầu</button></div></div></header>
+<main><h1>Ôn tập Địa lí 8 cuối học kì I</h1><div id="map"></div><div id="list"></div></main>
+<script>
+const Q=[{"n": 1, "c": 3, "q": "Nước ta có khoảng bao nhiêu con sông dài trên 10km?", "o": ["2360 con sông.", "3260 con sông.", "6230 con sông.", "3620 con sông."], "k": 0, "e": "Nước ta có khoảng 2360 sông dài trên 10 km.", "img": ""}, {"n": 2, "c": 3, "q": "Phần lớn sông ngòi nước ta chảy theo hai hướng", "o": ["bắc - nam và vòng cung.", "tây - đông và vòng cung.", "tây bắc - đông nam và vòng cung.", "đông bắc - tây nam và vòng cung."], "k": 2, "e": "Sông chảy theo hướng của địa hình.", "img": ""}, {"n": 3, "c": 3, "q": "Chế độ dòng chảy của sông ngòi nước ta phụ thuộc vào", "o": ["địa hình.", "hướng gió.", "chế độ mưa.", "thảm thực vật."], "k": 2, "e": "Mùa mưa thì sông có lũ, mùa khô thì sông cạn.", "img": ""}, {"n": 4, "c": 3, "q": "Chiều dài sông Hồng đoạn qua lãnh thổ nước ta là", "o": ["1126 km.", "556 km.", "205 km.", "230 km."], "k": 1, "e": "Sông Hồng dài 1126 km, đoạn ở Việt Nam dài 556 km.", "img": ""}, {"n": 5, "c": 3, "q": "Tổng chiều dài dòng chảy chính của hệ thống sông Thu Bồn là", "o": ["1126 km.", "556 km.", "205 km.", "230 km."], "k": 2, "e": "Sông chính Thu Bồn dài 205 km.", "img": ""}, {"n": 6, "c": 3, "q": "Phụ lưu lớn nhất của hệ thống sông Mê Công đoạn qua Việt Nam là", "o": ["sông Srê Pôk.", "sông Tiền.", "sông Hậu.", "sông Sê San."], "k": 0, "e": "Sông Tiền và sông Hậu là chi lưu, không phải phụ lưu.", "img": ""}, {"n": 7, "c": 4, "q": "Ý nào sau đây đúng với đặc điểm của miền khí hậu phía Bắc?", "o": ["Từ dãy Bạch Mã trở vào.", "Nhiệt độ trung bình năm trên 25°C.", "Biên độ nhiệt năm nhỏ hơn 9°C.", "Mùa hạ nóng, ẩm và mưa nhiều."], "k": 3, "e": "Ba ý còn lại là đặc điểm của miền khí hậu phía Nam.", "img": ""}, {"n": 8, "c": 4, "q": "Ý nào sau đây đúng với đặc điểm của miền khí hậu phía Nam?", "o": ["Từ dãy Bạch Mã trở ra.", "Nhiệt độ trung bình năm trên 25°C.", "Biên độ nhiệt năm lớn hơn 9°C.", "Các tháng mùa đông lạnh, ẩm."], "k": 1, "e": "Miền Nam nóng quanh năm.", "img": ""}, {"n": 9, "c": 4, "q": "Ý nào sau đây không đúng với đặc điểm khí hậu phân hóa theo độ cao?", "o": ["Ở vùng núi, khí hậu nước ta phân hóa thành ba đai khí hậu.", "Ở đai nhiệt đới gió mùa, nhiệt độ trung bình các tháng mùa hạ đều trên 25°C.", "Ở đai cận nhiệt đới gió mùa trên núi, lượng mưa và độ ẩm tăng lên.", "Ở đai ôn đới gió mùa trên núi, nhiệt độ trung bình các tháng đều dưới 10°C."], "k": 3, "e": "Đai ôn đới gió mùa trên núi có nhiệt độ các tháng dưới 15°C, không phải tất cả đều dưới 10°C.", "img": ""}, {"n": 10, "c": 4, "q": "Thời gian hoạt động của gió mùa mùa đông là", "o": ["từ tháng 5 đến tháng 10.", "từ tháng 11 đến tháng 4 năm sau.", "từ tháng 12 đến tháng 6 năm sau.", "từ tháng 1 đến tháng 6."], "k": 1, "e": "Gió mùa đông: tháng 11 – 4.", "img": ""}, {"n": 11, "c": 4, "q": "Thời gian hoạt động của gió mùa mùa hạ là", "o": ["từ tháng 5 đến tháng 10.", "từ tháng 11 đến tháng 4 năm sau.", "từ tháng 6 đến tháng 12.", "từ tháng 1 đến tháng 6."], "k": 0, "e": "Gió mùa hạ: tháng 5 – 10.", "img": ""}, {"n": 12, "c": 4, "q": "Đặc điểm khí hậu của Tây Nguyên và Nam Bộ vào thời điểm hoạt động của gió mùa đông là", "o": ["nóng, khô.", "nóng, ẩm.", "lạnh, khô.", "lạnh, ẩm."], "k": 0, "e": "Đây là mùa khô ở Tây Nguyên và Nam Bộ.", "img": ""}, {"n": 13, "c": 4, "q": "Hiệu ứng phơn tác động mạnh đến khu vực nào của nước ta?", "o": ["Tây Bắc và Trung Bộ.", "Tây Bắc và Đông Bắc.", "Tây Nguyên và Nam Bộ.", "Tây Nguyên và Đông Bắc."], "k": 0, "e": "Gió vượt núi gây thời tiết khô nóng ở Trung Bộ và Tây Bắc.", "img": ""}, {"n": 14, "c": 4, "q": "Khi gió mùa bị suy yếu, gió nào hoạt động mạnh lên?", "o": ["Gió Tây ôn đới.", "Gió Đông cực.", "Gió đất, gió biển.", "Gió Tín phong."], "k": 3, "e": "Tín phong hoạt động quanh năm, rõ nhất khi gió mùa yếu.", "img": ""}, {"n": 15, "c": 5, "q": "Ý nào không phải tác động của khí hậu đến sản xuất nông nghiệp?", "o": ["Dễ phát sinh sâu bệnh, làm giảm năng suất cây trồng, vật nuôi.", "Ít xảy ra thiên tai nên hoạt động nông nghiệp rất thuận lợi.", "Đặc trưng là nền nông nghiệp nhiệt đới.", "Có sự đa dạng về các sản phẩm nông nghiệp."], "k": 1, "e": "Thực tế nước ta có nhiều thiên tai: bão, lũ, hạn hán.", "img": ""}, {"n": 16, "c": 5, "q": "Ý nào không phải đặc điểm của nền nông nghiệp nhiệt đới?", "o": ["Hoạt động trồng trọt diễn ra quanh năm.", "Trồng được các loại cây của vùng nhiệt đới, cận nhiệt và ôn đới.", "Nhiều sản phẩm nông nghiệp có giá trị kinh tế cao.", "Có nhiều thuận lợi để cây trồng, vật nuôi phát triển."], "k": 1, "e": "Trồng được cả cây cận nhiệt, ôn đới là nhờ khí hậu phân hóa.", "img": ""}, {"n": 17, "c": 5, "q": "Khí hậu phân hóa theo đai cao tạo thuận lợi để", "o": ["hoạt động trồng trọt diễn ra quanh năm.", "trồng được các loại cây của vùng nhiệt đới, cận nhiệt và ôn đới.", "tạo ra sản phẩm nông nghiệp có giá trị kinh tế cao.", "tăng năng suất cây trồng, vật nuôi."], "k": 1, "e": "Mỗi độ cao phù hợp với một nhóm cây khác nhau.", "img": ""}, {"n": 18, "c": 5, "q": "Hoạt động du lịch biển chỉ diễn ra vào mùa hạ ở", "o": ["Sầm Sơn (Thanh Hóa).", "Nha Trang (Khánh Hòa).", "Mũi Né (Lâm Đồng).", "Phú Quốc (An Giang)."], "k": 0, "e": "Miền Bắc có mùa đông lạnh nên chỉ tắm biển vào mùa hạ.", "img": ""}, {"n": 19, "c": 5, "q": "Hoạt động du lịch biển có thể diễn ra gần như quanh năm ở", "o": ["Sầm Sơn (Thanh Hóa).", "Nha Trang (Khánh Hòa).", "Lăng Cô (Huế).", "Cửa Lò (Nghệ An)."], "k": 1, "e": "Nha Trang ấm quanh năm.", "img": ""}, {"n": 20, "c": 5, "q": "Ý nào không phải ý nghĩa của việc sử dụng tổng hợp nước ở lưu vực sông?", "o": ["Gây ô nhiễm môi trường nước.", "Đảm bảo sử dụng hợp lí nguồn nước.", "Đáp ứng nhu cầu phát triển kinh tế.", "Tạo sự hợp tác giữa các địa phương cùng lưu vực sông."], "k": 0, "e": "Gây ô nhiễm là tác hại, không phải ý nghĩa.", "img": ""}],KEY='khtn8-dia-hk1',L='ABCD';
+let S={a:{},w:[]},mode='all',round=[],tmp={},armed=false;
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ans=()=>mode==='all'?S.a:tmp,shown=()=>mode==='all'?Q:Q.filter(q=>round.includes(q.n));
+function card(q){
+ const c=ans()[q.n],done=c!==undefined;
+ return `<article id="c${q.n}"><h3>Câu ${q.n}. ${q.q}</h3>${q.img?`<img src="${q.img}" alt="Vặn đai ốc bằng cờ lê cán ngắn và cán dài">`:''}
+ ${q.o.map((o,i)=>`<button class="opt ${done?(i===q.k?'ok':i===c?'no':''):''}" data-n="${q.n}" data-i="${i}" ${done?'disabled':''}><b>${L[i]}.</b><span>${o}</span></button>`).join('')}
+ ${done?`<div class="ex"><b class="${c===q.k?'g':'r'}">${c===q.k?'✓ Đúng':'✗ Sai, đáp án đúng là '+L[q.k]}</b><div>${q.e}</div></div>`:''}</article>`}
+function top_(){
+ const a=ans(),l=shown(),d=l.filter(q=>a[q.n]!==undefined),g=d.filter(q=>a[q.n]===q.k).length;
+ $('stats').innerHTML=`<span class="stat g">Đúng: ${g}</span><span class="stat r">Sai: ${d.length-g}</span><span class="stat">Chưa làm: ${l.length-d.length}</span>${mode==='all'?`<span class="stat">Điểm: ${(g/2).toLocaleString('vi')}/10</span>`:''}`;
+ $('rev').textContent=`Ôn tập câu sai (${S.w.length})`;
+ $('all').className=mode==='all'?'on':'';$('rev').className=mode==='rev'?'on':'';
+ $('map').innerHTML=l.map(q=>`<button data-go="${q.n}" class="${a[q.n]===undefined?'':a[q.n]===q.k?'ok':'no'}">${q.n}</button>`).join('');
+ let end=$('end');if(end)end.remove();
+ if(mode==='rev'&&d.length===l.length){
+  $('list').insertAdjacentHTML('beforeend',`<article id="end">${!l.length?'Chưa có câu sai nào. Em hãy làm bài trước nhé.':S.w.length?`Còn ${S.w.length} câu chưa đúng. <button data-again>Làm lại các câu còn sai</button>`:'Em đã sửa đúng tất cả câu sai.'}</article>`)}
+}
+function render(){
+ let h='',c=0;for(const q of shown()){if(q.c!==c){c=q.c;h+=`<h2>${['Sông ngòi','Khí hậu','Khí hậu với sản xuất và sử dụng nước'][c-3]}</h2>`}h+=card(q)}
+ $('list').innerHTML=h;top_()}
+function review(){mode='rev';round=[...S.w];tmp={};render();scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'){armed=false;$('reset').textContent='Làm lại từ đầu'}
+ if(b.dataset.n){const n=+b.dataset.n,i=+b.dataset.i,q=Q[n-1];ans()[n]=i;
+  S.w=S.w.filter(x=>x!==n);if(i!==q.k)S.w.push(n);save();$('c'+n).outerHTML=card(q);top_()}
+ else if(b.dataset.go)$('c'+b.dataset.go).scrollIntoView({behavior:'smooth'});
+ else if(b.id==='all'){mode='all';render();scrollTo(0,0)}
+ else if(b.id==='rev'||'again' in b.dataset)review();
+ else if(b.id==='reset'){if(!armed){armed=true;b.textContent='Bấm lần nữa để xoá kết quả';return}
+  armed=false;b.textContent='Làm lại từ đầu';S={a:{},w:[]};save();mode='all';render();scrollTo(0,0)}
+});
+const fit=()=>document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+8+'px');
+addEventListener('resize',fit);
+render();fit();
+</script></body></html>

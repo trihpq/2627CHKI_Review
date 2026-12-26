@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Sinh học 8 – Cuối HK1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#16263d;--line:#c9d6e4;--blue:#1f5fbf;--ok:#127a4b;--okb:#e0f4e9;--no:#b4232f;--nob:#fbe6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2a;--card:#182538;--ink:#e6edf7;--line:#33465f;--blue:#7fb0ff;--ok:#6fd6a4;--okb:#133b2c;--no:#ff98a0;--nob:#46202a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main,.in{max-width:760px;margin:auto;padding:0 14px}
+h1{font-size:1.55rem;line-height:1.3;margin:22px 0 10px}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--line);padding:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-weight:600;margin-right:8px}.g{color:var(--ok)}.r{color:var(--no)}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue)}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--card);font-weight:600}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:14px 0}
+#map button{padding:4px 0}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}
+.no{background:var(--nob)!important;border-color:var(--no)!important}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;scroll-margin-top:120px}
+article h3{font-size:1rem;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin:7px 0}
+.opt:disabled{cursor:default;opacity:1}
+.ex{border-left:4px solid var(--blue);padding:2px 0 2px 12px;margin-top:12px}
+img{max-width:100%;border-radius:8px;margin-bottom:8px}
+h2{font-size:1.1rem;margin:24px 0 0}
+/* iPhone 11 trở lên */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px);overflow-wrap:break-word}
+header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+main,.in{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#map{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+article{scroll-margin-top:var(--head,120px)}
+.opt{align-items:flex-start;padding:10px 12px}
+.opt span{flex:1;min-width:0}
+@media(max-width:600px){
+h1{font-size:1.35rem;margin-top:16px}
+#stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px;font-size:.82rem;margin-bottom:6px}
+.stat{margin:0;white-space:nowrap}
+#stats+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+#stats+.row button{padding:4px;font-size:.8rem;line-height:1.3}
+article{padding:14px 12px}
+}
+/* ===== RESPONSIVE iPhone 11 trở lên (chiều dọc) ===== */
+/* 375px: 11 Pro, 12 mini, 13 mini */
+@media(max-width:389px){
+body{font-size:15px}
+#map{grid-template-columns:repeat(6,1fr)}
+#stats{font-size:.76rem}
+#stats+.row button{font-size:.74rem}
+}
+/* 390–413px: 12, 13, 14, 15, 16, 17 và các bản Pro */
+@media(min-width:390px) and (max-width:413px){
+body{font-size:16px}
+#map{grid-template-columns:repeat(7,1fr)}
+}
+/* 414px trở lên: 11, 11 Pro Max, các bản Plus, Pro Max, Air */
+@media(min-width:414px) and (max-width:600px){
+body{font-size:17px}
+#map{grid-template-columns:repeat(8,1fr)}
+#stats{font-size:.84rem}
+}
+/* xoay ngang: thanh điểm cuộn theo trang để không che câu hỏi */
+@media(orientation:landscape) and (max-height:500px){
+header{position:static}
+article{scroll-margin-top:8px}
+}
+</style></head><body>
+<header><div class="in"><div class="row" id="stats" aria-live="polite"></div>
+<div class="row"><button id="all">Làm bài (40 câu)</button><button id="rev"></button><button id="reset">Làm lại từ đầu</button></div></div></header>
+<main><h1>Ôn tập Sinh học 8 (Vật sống) cuối học kì I</h1><div id="map"></div><div id="list"></div></main>
+<script>
+const Q=[{"n": 1, "c": 3, "q": "Hệ hô hấp bao gồm", "o": ["mũi và phổi.", "đường dẫn khí và phổi.", "đường dẫn khí và cơ hoành.", "miệng và đường dẫn khí."], "k": 1, "e": "Đường dẫn khí đưa không khí vào ra, phổi trao đổi khí.", "img": ""}, {"n": 2, "c": 3, "q": "Hô hấp có chức năng chính là", "o": ["chứa và dẫn không khí.", "trao đổi khí giữa cơ thể với môi trường.", "giữ lại các dị vật.", "tạo kháng thể bảo vệ."], "k": 1, "e": "Hô hấp lấy O₂ vào và thải CO₂ ra.", "img": ""}, {"n": 3, "c": 3, "q": "Khi hít vào, không khí sẽ lần lượt đi qua các cơ quan:", "o": ["Khoang mũi → Khí quản → Họng → Thanh quản → Phế quản → Phế nang.", "Khoang mũi → Họng → Phế quản → Phế nang → Khí quản → Thanh quản.", "Khoang mũi → Khí quản → Phế quản → Họng → Thanh quản → Phế nang.", "Khoang mũi → Họng → Thanh quản → Khí quản → Phế quản → Phế nang."], "k": 3, "e": "Thứ tự từ ngoài vào: mũi, họng, thanh quản, khí quản, phế quản, phế nang.", "img": ""}, {"n": 4, "c": 3, "q": "Khí quản có chức năng", "o": ["phát âm.", "cho thức ăn đi qua.", "cho không khí đi qua và làm sạch không khí.", "trao đổi khí với mao mạch."], "k": 2, "e": "Khí quản dẫn khí; lớp nhầy và lông rung giữ bụi.", "img": ""}, {"n": 5, "c": 3, "q": "Chức năng chính của thanh quản là", "o": ["phát âm, có thể cử động để đậy kín đường hô hấp khi nuốt thức ăn.", "dẫn không khí, điều hòa lưu lượng khí vào phổi.", "giúp sưởi ấm và làm ẩm không khí trước khi đi vào các cơ quan khác của đường dẫn khí.", "giúp máu lưu thông từ đường ống dẫn khí đến các phế nang và ngược lại."], "k": 0, "e": "Thanh quản có dây thanh âm và nắp thanh quản.", "img": ""}, {"n": 6, "c": 3, "q": "Chức năng chính của cơ hoành là", "o": ["làm sạch, làm ấm, làm ẩm không khí.", "dẫn khí, làm sạch không khí, điều hòa lượng khí vào phổi.", "tham gia cử động hô hấp.", "trao đổi khí."], "k": 2, "e": "Cơ hoành co, dãn làm thay đổi thể tích lồng ngực.", "img": ""}, {"n": 7, "c": 3, "q": "Chức năng chính của phế quản là", "o": ["làm sạch, làm ấm, làm ẩm không khí.", "dẫn khí, điều hòa lượng khí vào phổi.", "phát âm.", "trao đổi khí."], "k": 1, "e": "Phế quản dẫn khí từ khí quản vào phổi.", "img": ""}, {"n": 8, "c": 3, "q": "Phổi có chức năng", "o": ["làm sạch, làm ấm, làm ẩm không khí.", "dẫn khí, làm sạch không khí, điều hòa lượng khí vào phổi.", "phát âm.", "trao đổi khí."], "k": 3, "e": "Phổi có rất nhiều phế nang để trao đổi khí.", "img": ""}, {"n": 9, "c": 3, "q": "Quá trình trao đổi khí được thực hiện tại", "o": ["xoang mũi.", "thanh quản.", "khí quản.", "phế nang."], "k": 3, "e": "Phế nang có thành mỏng, được mạng mao mạch bao quanh.", "img": ""}, {"n": 10, "c": 3, "q": "Ở người, một cử động hô hấp được tính bằng", "o": ["hai lần hít vào và một lần thở ra.", "một lần hít vào và một lần thở ra.", "một lần hít vào hoặc một lần thở ra.", "một lần hít vào và hai lần thở ra."], "k": 1, "e": "Một cử động hô hấp = 1 lần hít vào + 1 lần thở ra.", "img": ""}, {"n": 11, "c": 3, "q": "Cho các phát biểu sau:<br>(1) Hít phải bụi mịn và các hóa chất không gây ảnh hưởng đến phổi.<br>(2) Môi trường ô nhiễm không khí có thể gây viêm đường hô hấp.<br>(3) Sống trong môi trường ô nhiễm lâu dài có thể làm tăng nguy cơ mắc bệnh phổi tắc nghẽn mạn tính (COPD).<br>(4) Bụi mịn và các hóa chất gây kích ứng hệ hô hấp.<br>Số phát biểu sai khi nói về ảnh hưởng của ô nhiễm không khí đến hệ hô hấp?", "o": ["1.", "2.", "3.", "4."], "k": 0, "e": "Chỉ (1) sai.", "img": ""}, {"n": 12, "c": 3, "q": "Biện pháp nào không đúng khi nói về phòng bệnh hô hấp?", "o": ["Vệ sinh răng miệng và cổ họng hằng ngày.", "Thường xuyên sử dụng khẩu trang khi ra đường.", "Tiêm vaccine phòng bệnh.", "Nên ăn nhiều đồ lạnh hoặc cay nóng."], "k": 3, "e": "Đồ lạnh, cay nóng dễ gây kích ứng họng.", "img": ""}, {"n": 13, "c": 3, "q": "Cho các phát biểu sau:<br>(1) Đeo khẩu trang có thể giúp giảm nguy cơ mắc các bệnh về đường hô hấp do bụi bẩn và vi khuẩn.<br>(2) Tiêm vaccine giúp phòng tránh các bệnh hô hấp như cúm và lao phổi.<br>(3) Vệ sinh cá nhân không có ảnh hưởng đến nguy cơ mắc các bệnh hô hấp.<br>(4) Tập thể dục thường xuyên giúp tăng cường sức khỏe hệ hô hấp.<br>Số phát biểu sai khi nói về các biện pháp phòng bệnh hô hấp?", "o": ["1.", "2.", "3.", "4."], "k": 0, "e": "Chỉ (3) sai, vì giữ vệ sinh giúp hạn chế mầm bệnh.", "img": ""}, {"n": 14, "c": 3, "q": "Cho các phát biểu sau:<br>(1) Khói bụi từ giao thông không thể gây viêm phổi và viêm phế quản.<br>(2) Khí CO₂ từ phương tiện giao thông là chất độc hại đối với hệ hô hấp.<br>(3) Trồng cây xanh giúp giảm lượng khí thải độc hại trong không khí.<br>(4) Người sống ở khu vực có mức độ ô nhiễm không khí cao dễ mắc các bệnh hô hấp hơn.<br>Số phát biểu đúng khi nói về ảnh hưởng của ô nhiễm không khí và biện pháp phòng bệnh hô hấp?", "o": ["1.", "2.", "3.", "4."], "k": 2, "e": "(2), (3), (4) đúng; (1) sai. Vì vậy có 3 phát biểu đúng (đáp án được cung cấp ghi A, đã sửa thành C).", "img": ""}, {"n": 15, "c": 3, "q": "Biện pháp nào không đúng khi nói về phòng bệnh hô hấp?", "o": ["Giữ vệ sinh cá nhân.", "Không sử dụng khẩu trang khi ra đường.", "Tập thể dục thường xuyên.", "Tiêm vaccine phòng bệnh."], "k": 1, "e": "Cần đeo khẩu trang để ngăn bụi và mầm bệnh.", "img": ""}, {"n": 16, "c": 4, "q": "Hệ bài tiết có chức năng", "o": ["thanh lọc cơ thể, bảo vệ thận.", "lọc các chất thải, chất độc hại, chất dư thừa, giúp môi trường trong cơ thể ổn định.", "thải các chất cặn bã do tế bào tạo ra trong quá trình trao đổi chất và các chất có thể gây độc cho cơ thể.", "lọc và thải các chất cặn bã do tế bào tạo ra trong quá trình trao đổi chất và các chất có thể gây độc cho cơ thể."], "k": 3, "e": "Phương án D đầy đủ nhất: gồm cả lọc và thải.", "img": ""}, {"n": 17, "c": 4, "q": "Cơ quan nào dưới đây không tham gia vào hoạt động bài tiết?", "o": ["Ruột già.", "Phổi.", "Thận.", "Da."], "k": 0, "e": "Phổi thải CO₂, thận thải nước tiểu, da thải mồ hôi. Ruột già thải phân (chất không tiêu hóa được).", "img": ""}, {"n": 18, "c": 4, "q": "Quá trình bài tiết không thải chất nào dưới đây?", "o": ["Chất độc.", "Chất cặn bã.", "Chất dinh dưỡng.", "Nước tiểu."], "k": 2, "e": "Chất dinh dưỡng được cơ thể giữ lại.", "img": ""}, {"n": 19, "c": 4, "q": "Cơ quan bài tiết nào thải tới khoảng 90% các sản phẩm bài tiết hòa tan trong máu (trừ khí carbon dioxide)?", "o": ["Phổi.", "Da.", "Thận.", "Ruột già."], "k": 2, "e": "Thận lọc máu và tạo nước tiểu.", "img": ""}, {"n": 20, "c": 4, "q": "Hệ bài tiết nước tiểu gồm các cơ quan:", "o": ["thận, cầu thận, bóng đái, ống đái.", "thận, ống dẫn nước tiểu, bóng đái, ống đái.", "thận, ống thận, bóng đái, ống đái.", "thận, ống dẫn nước tiểu, bóng đái, ống thận."], "k": 1, "e": "Cầu thận và ống thận chỉ là thành phần bên trong thận.", "img": ""}, {"n": 21, "c": 4, "q": "Cấu tạo của thận gồm", "o": ["phần vỏ, bể thận, bóng đái.", "phần vỏ, phần tủy, ống dẫn nước tiểu.", "phần vỏ, phần tủy, ống góp.", "phần vỏ, phần tủy, bể thận."], "k": 3, "e": "Thận gồm 3 phần: vỏ, tủy, bể thận.", "img": ""}, {"n": 22, "c": 4, "q": "Ở người bình thường, mỗi quả thận chứa khoảng bao nhiêu đơn vị chức năng?", "o": ["Một tỉ.", "Một nghìn.", "Một triệu.", "Một trăm."], "k": 2, "e": "Mỗi quả thận có khoảng 1 triệu đơn vị chức năng.", "img": ""}, {"n": 23, "c": 4, "q": "Các chất được hấp thụ lại ở ống thận là", "o": ["các chất độc hại.", "các chất dinh dưỡng và các chất cần thiết khác.", "các sản phẩm trao đổi chất gây độc cho cơ thể.", "các chất dinh dưỡng và chất cặn bã."], "k": 1, "e": "Cơ thể lấy lại những chất còn cần dùng.", "img": ""}, {"n": 24, "c": 4, "q": "Thói quen sinh hoạt nào sau đây thường dễ gây hại thận?", "o": ["Ăn thực phẩm chế biến sẵn, đồ chiên rán.", "Uống đủ nước.", "Ăn nhiều trái cây và rau xanh.", "Ăn thức ăn chứa nhiều chất xơ."], "k": 0, "e": "Đồ chế biến sẵn nhiều muối, chất béo làm thận phải làm việc nhiều.", "img": ""}, {"n": 25, "c": 4, "q": "Ca ghép thận đầu tiên trên thế giới được thực hiện vào năm nào?", "o": ["1963.", "1954.", "1926.", "1981."], "k": 1, "e": "Ca ghép thận thành công đầu tiên được thực hiện năm 1954 tại Mỹ.", "img": ""}, {"n": 26, "c": 4, "q": "Mỗi đơn vị chức năng thận được cấu tạo từ", "o": ["cầu thận và ống góp.", "ống dẫn và ống thận.", "ống thận và ống góp.", "bể thận và ống góp."], "k": 0, "e": "Đáp án theo đề cương. Lưu ý: sách giáo khoa thường ghi đơn vị chức năng gồm cầu thận và ống thận, em nên hỏi lại thầy cô.", "img": ""}, {"n": 27, "c": 4, "q": "Nguyên nhân chủ yếu gây bệnh viêm cầu thận ở người là gì?", "o": ["Ăn nhiều rau xanh và trái cây tươi.", "Vi khuẩn gây viêm ở các bộ phận khác (như viêm họng, viêm amidan) gián tiếp gây viêm cầu thận.", "Uống nhiều nước lọc.", "Luyện tập thể dục thể thao đều đặn."], "k": 1, "e": "Phản ứng của cơ thể sau nhiễm khuẩn có thể làm tổn thương cầu thận.", "img": ""}, {"n": 28, "c": 4, "q": "Nguyên nhân trực tiếp dẫn đến sự hình thành bệnh sỏi thận là gì?", "o": ["Các chất khoáng và muối vô cơ trong nước tiểu kết tinh lại với nhau.", "Mạch máu ở cầu thận bị vỡ do huyết áp tăng cao đột ngột.", "Vi khuẩn xâm nhập từ ống đái ngược dòng lên bể thận.", "Lượng nước tiểu được tạo ra quá nhiều làm giãn bể thận."], "k": 0, "e": "Muối khoáng đậm đặc kết tinh thành sỏi.", "img": ""}, {"n": 29, "c": 4, "q": "Cho các phát biểu sau:<br>(1) Uống đủ nước.<br>(2) Nhịn đi tiểu khi buồn tiểu.<br>(3) Giữ vệ sinh hệ bài tiết nước tiểu.<br>(4) Ăn thức ăn ngon.<br>Có bao nhiêu phát biểu sai để bảo vệ hệ bài tiết nước tiểu?", "o": ["1.", "2.", "3.", "4."], "k": 1, "e": "(2) và (4) không phải biện pháp đúng.", "img": ""}, {"n": 30, "c": 4, "q": "Phương pháp điều trị nào dưới đây phù hợp với bệnh nhân suy thận giai đoạn cuối?", "o": ["Truyền nước.", "Uống thuốc nam.", "Chạy thận nhân tạo.", "Truyền máu."], "k": 2, "e": "Máy chạy thận lọc máu thay cho thận.", "img": ""}, {"n": 31, "c": 4, "q": "Bệnh suy thận gây nguy hiểm nghiêm trọng đến tính mạng con người vì lý do nào sau đây?", "o": ["Cơ thể không thể tiếp nhận oxygen từ môi trường bên ngoài.", "Các chất cặn bã và chất độc hại tích tụ lại trong máu gây nhiễm độc cơ thể.", "Quá trình tiêu hóa thức ăn ở ruột non bị ngừng trệ hoàn toàn.", "Tim ngừng co bóp ngay khi một bên thận bị suy giảm chức năng."], "k": 1, "e": "Thận suy không lọc được chất độc khỏi máu.", "img": ""}, {"n": 32, "c": 4, "q": "Việc uống đủ nước mỗi ngày có ý nghĩa như thế nào đối với việc bảo vệ hệ bài tiết nước tiểu?", "o": ["Giúp tăng áp lực lọc máu và hạn chế sự kết tinh của các muối khoáng tạo sỏi.", "Giúp tiêu diệt toàn bộ vi khuẩn có hại trong đường tiết niệu.", "Giúp làm giảm hoàn toàn lượng mồ hôi tiết ra qua da.", "Giúp tăng kích thước của bóng đái để nhịn tiểu được lâu hơn."], "k": 0, "e": "Đủ nước làm nước tiểu loãng, muối khó kết tinh.", "img": ""}, {"n": 33, "c": 5, "q": "Môi trường trong cơ thể bao gồm", "o": ["máu, nước mô và bạch huyết.", "huyết tương, nước mô và bạch huyết.", "máu, huyết tương và nước mô.", "máu, huyết tương và bạch huyết."], "k": 0, "e": "Ba thành phần: máu, nước mô, bạch huyết.", "img": ""}, {"n": 34, "c": 5, "q": "Một người có chế độ ăn quá nhiều chất đạm dẫn đến lượng uric acid tăng lên đột ngột, nếu tình trạng này kéo dài, người này có thể bị bệnh", "o": ["tiểu đường.", "gout.", "máu nhiễm mỡ.", "giảm huyết áp."], "k": 1, "e": "Uric acid cao lắng đọng ở khớp gây bệnh gout.", "img": ""}, {"n": 35, "c": 5, "q": "Cân bằng môi trường trong của cơ thể được hiểu là", "o": ["duy trì sự ổn định tương đối của môi trường trong, đảm bảo các hoạt động sống diễn ra bình thường.", "duy trì lượng máu trong cơ thể không thay đổi trong mọi điều kiện.", "đảm bảo tất cả các chất trong máu luôn có nồng độ bằng nhau.", "ngăn chặn hoàn toàn sự trao đổi chất giữa tế bào và môi trường trong."], "k": 0, "e": "Các chỉ số được giữ trong một khoảng ổn định.", "img": ""}, {"n": 36, "c": 5, "q": "Yếu tố nào sau đây không phải là một trong những chỉ số cần được duy trì ổn định trong môi trường trong của cơ thể?", "o": ["Nồng độ glucose trong máu.", "Nồng độ muối trong máu.", "Nồng độ uric acid trong máu.", "Màu sắc của tóc."], "k": 3, "e": "Màu tóc không phải chỉ số của môi trường trong.", "img": ""}, {"n": 37, "c": 5, "q": "Một người có nồng độ glucose trong máu tăng cao kéo dài có nguy cơ mắc bệnh nào sau đây?", "o": ["Bệnh gout.", "Bệnh viêm phổi.", "Bệnh thiếu máu.", "Bệnh đái tháo đường."], "k": 3, "e": "Đường huyết cao kéo dài là dấu hiệu của đái tháo đường.", "img": ""}, {"n": 38, "c": 5, "q": "Khi đọc kết quả xét nghiệm máu, để đánh giá một chỉ số có nằm trong giới hạn bình thường hay không, cần căn cứ chủ yếu vào yếu tố nào?", "o": ["Màu sắc của mẫu máu.", "Thời điểm lấy máu trong ngày.", "Khoảng tham chiếu của chỉ số xét nghiệm.", "Lượng thức ăn người bệnh đã sử dụng trong ngày."], "k": 2, "e": "So kết quả với khoảng tham chiếu ghi trên phiếu.", "img": ""}, {"n": 39, "c": 5, "q": "Một người có nồng độ uric acid trong máu cao hơn khoảng tham chiếu. Biện pháp nào sau đây phù hợp để hạn chế nguy cơ rối loạn môi trường trong?", "o": ["Tăng cường ăn các loại thực phẩm giàu purine.", "Hạn chế uống nước để giảm hoạt động bài tiết của thận.", "Tăng cường sử dụng thực phẩm giàu chất đạm có nguồn gốc động vật.", "Điều chỉnh chế độ ăn hợp lí, uống đủ nước và thực hiện hướng dẫn điều trị của bác sĩ khi cần thiết."], "k": 3, "e": "Giảm purine và uống đủ nước giúp hạ uric acid.", "img": ""}, {"n": 40, "c": 5, "q": "Một người bị rối loạn chức năng thận kéo dài. Tình trạng này có thể ảnh hưởng đến môi trường trong của cơ thể như thế nào?", "o": ["Làm suy giảm khả năng điều hòa lượng nước, muối và đào thải các chất thải chuyển hóa.", "Làm tăng khả năng vận chuyển oxygen của hồng cầu.", "Làm tăng khả năng hấp thụ chất dinh dưỡng ở ruột non.", "Không ảnh hưởng vì thận chỉ có chức năng tạo nước tiểu."], "k": 0, "e": "Thận giữ cân bằng nước, muối và thải chất thải.", "img": ""}],KEY='khtn8-sinh-hk1',L='ABCD';
+let S={a:{},w:[]},mode='all',round=[],tmp={},armed=false;
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ans=()=>mode==='all'?S.a:tmp,shown=()=>mode==='all'?Q:Q.filter(q=>round.includes(q.n));
+function card(q){
+ const c=ans()[q.n],done=c!==undefined;
+ return `<article id="c${q.n}"><h3>Câu ${q.n}. ${q.q}</h3>${q.img?`<img src="${q.img}" alt="Vặn đai ốc bằng cờ lê cán ngắn và cán dài">`:''}
+ ${q.o.map((o,i)=>`<button class="opt ${done?(i===q.k?'ok':i===c?'no':''):''}" data-n="${q.n}" data-i="${i}" ${done?'disabled':''}><b>${L[i]}.</b><span>${o}</span></button>`).join('')}
+ ${done?`<div class="ex"><b class="${c===q.k?'g':'r'}">${c===q.k?'✓ Đúng':'✗ Sai, đáp án đúng là '+L[q.k]}</b><div>${q.e}</div></div>`:''}</article>`}
+function top_(){
+ const a=ans(),l=shown(),d=l.filter(q=>a[q.n]!==undefined),g=d.filter(q=>a[q.n]===q.k).length;
+ $('stats').innerHTML=`<span class="stat g">Đúng: ${g}</span><span class="stat r">Sai: ${d.length-g}</span><span class="stat">Chưa làm: ${l.length-d.length}</span>${mode==='all'?`<span class="stat">Điểm: ${(g/4).toLocaleString('vi')}/10</span>`:''}`;
+ $('rev').textContent=`Ôn tập câu sai (${S.w.length})`;
+ $('all').className=mode==='all'?'on':'';$('rev').className=mode==='rev'?'on':'';
+ $('map').innerHTML=l.map(q=>`<button data-go="${q.n}" class="${a[q.n]===undefined?'':a[q.n]===q.k?'ok':'no'}">${q.n}</button>`).join('');
+ let end=$('end');if(end)end.remove();
+ if(mode==='rev'&&d.length===l.length){
+  $('list').insertAdjacentHTML('beforeend',`<article id="end">${!l.length?'Chưa có câu sai nào. Em hãy làm bài trước nhé.':S.w.length?`Còn ${S.w.length} câu chưa đúng. <button data-again>Làm lại các câu còn sai</button>`:'Em đã sửa đúng tất cả câu sai.'}</article>`)}
+}
+function render(){
+ let h='',c=0;for(const q of shown()){if(q.c!==c){c=q.c;h+=`<h2>${['Hệ hô hấp','Hệ bài tiết','Môi trường trong cơ thể'][c-3]}</h2>`}h+=card(q)}
+ $('list').innerHTML=h;top_()}
+function review(){mode='rev';round=[...S.w];tmp={};render();scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'){armed=false;$('reset').textContent='Làm lại từ đầu'}
+ if(b.dataset.n){const n=+b.dataset.n,i=+b.dataset.i,q=Q[n-1];ans()[n]=i;
+  S.w=S.w.filter(x=>x!==n);if(i!==q.k)S.w.push(n);save();$('c'+n).outerHTML=card(q);top_()}
+ else if(b.dataset.go)$('c'+b.dataset.go).scrollIntoView({behavior:'smooth'});
+ else if(b.id==='all'){mode='all';render();scrollTo(0,0)}
+ else if(b.id==='rev'||'again' in b.dataset)review();
+ else if(b.id==='reset'){if(!armed){armed=true;b.textContent='Bấm lần nữa để xoá kết quả';return}
+  armed=false;b.textContent='Làm lại từ đầu';S={a:{},w:[]};save();mode='all';render();scrollTo(0,0)}
+});
+const fit=()=>document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+8+'px');
+addEventListener('resize',fit);
+render();fit();
+</script></body></html>

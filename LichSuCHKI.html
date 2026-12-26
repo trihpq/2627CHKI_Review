@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Lịch sử 8 – Cuối HK1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#16263d;--line:#c9d6e4;--blue:#1f5fbf;--ok:#127a4b;--okb:#e0f4e9;--no:#b4232f;--nob:#fbe6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2a;--card:#182538;--ink:#e6edf7;--line:#33465f;--blue:#7fb0ff;--ok:#6fd6a4;--okb:#133b2c;--no:#ff98a0;--nob:#46202a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main,.in{max-width:760px;margin:auto;padding:0 14px}
+h1{font-size:1.55rem;line-height:1.3;margin:22px 0 10px}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--line);padding:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-weight:600;margin-right:8px}.g{color:var(--ok)}.r{color:var(--no)}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue)}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--card);font-weight:600}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:14px 0}
+#map button{padding:4px 0}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}
+.no{background:var(--nob)!important;border-color:var(--no)!important}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;scroll-margin-top:120px}
+article h3{font-size:1rem;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin:7px 0}
+.opt:disabled{cursor:default;opacity:1}
+.ex{border-left:4px solid var(--blue);padding:2px 0 2px 12px;margin-top:12px}
+img{max-width:100%;border-radius:8px;margin-bottom:8px}
+h2{font-size:1.1rem;margin:24px 0 0}
+/* iPhone 11 trở lên */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px);overflow-wrap:break-word}
+header{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+main,.in{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#map{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+article{scroll-margin-top:var(--head,120px)}
+.opt{align-items:flex-start;padding:10px 12px}
+.opt span{flex:1;min-width:0}
+@media(max-width:600px){
+h1{font-size:1.35rem;margin-top:16px}
+#stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px;font-size:.82rem;margin-bottom:6px}
+.stat{margin:0;white-space:nowrap}
+#stats+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+#stats+.row button{padding:4px;font-size:.8rem;line-height:1.3}
+article{padding:14px 12px}
+}
+/* ===== RESPONSIVE iPhone 11 trở lên (chiều dọc) ===== */
+/* 375px: 11 Pro, 12 mini, 13 mini */
+@media(max-width:389px){
+body{font-size:15px}
+#map{grid-template-columns:repeat(6,1fr)}
+#stats{font-size:.76rem}
+#stats+.row button{font-size:.74rem}
+}
+/* 390–413px: 12, 13, 14, 15, 16, 17 và các bản Pro */
+@media(min-width:390px) and (max-width:413px){
+body{font-size:16px}
+#map{grid-template-columns:repeat(7,1fr)}
+}
+/* 414px trở lên: 11, 11 Pro Max, các bản Plus, Pro Max, Air */
+@media(min-width:414px) and (max-width:600px){
+body{font-size:17px}
+#map{grid-template-columns:repeat(8,1fr)}
+#stats{font-size:.84rem}
+}
+/* xoay ngang: thanh điểm cuộn theo trang để không che câu hỏi */
+@media(orientation:landscape) and (max-height:500px){
+header{position:static}
+article{scroll-margin-top:8px}
+}
+</style></head><body>
+<header><div class="in"><div class="row" id="stats" aria-live="polite"></div>
+<div class="row"><button id="all">Làm bài (20 câu)</button><button id="rev"></button><button id="reset">Làm lại từ đầu</button></div></div></header>
+<main><h1>Ôn tập Lịch sử 8 cuối học kì I</h1><div id="map"></div><div id="list"></div></main>
+<script>
+const Q=[{"n": 1, "c": 3, "q": "Đến cuối thế kỷ XIX, In-đô-nê-xi-a đã trở thành thuộc địa của", "o": ["thực dân Pháp.", "thực dân Anh.", "thực dân Hà Lan.", "thực dân Tây Ban Nha."], "k": 2, "e": "Hà Lan thống trị In-đô-nê-xi-a.", "img": ""}, {"n": 2, "c": 3, "q": "Đến cuối thế kỷ XIX – đầu thế kỷ XX, thực dân Anh đã cơ bản hoàn thành quá trình xâm lược các quốc gia nào ở Đông Nam Á?", "o": ["Việt Nam và Cam-pu-chia.", "Ma-lai-xi-a và Mi-an-ma.", "Phi-líp-pin và Mi-an-ma.", "In-đô-nê-xi-a và Lào."], "k": 1, "e": "Anh chiếm Mã Lai và Miến Điện.", "img": ""}, {"n": 3, "c": 3, "q": "Đến cuối thế kỉ XIX, những nước nào ở Đông Nam Á đã trở thành thuộc địa của thực dân Pháp?", "o": ["Việt Nam, Lào, Cam-pu-chia.", "Xiêm, Mi-an-ma, In-đô-nê-xi-a.", "Phi-líp-pin, Mi-an-ma, Lào.", "Cam-pu-chia, Ma-lai-xi-a, Lào."], "k": 0, "e": "Ba nước Đông Dương bị Pháp đô hộ.", "img": ""}, {"n": 4, "c": 3, "q": "Đứng trước cuộc xâm lược của chủ nghĩa thực dân phương Tây, nhân dân Đông Nam Á đã", "o": ["nhanh chóng đầu hàng.", "chấp nhận sự thống trị của phương Tây.", "vùng lên đấu tranh.", "đánh bại cuộc xâm lược của phương Tây."], "k": 2, "e": "Nhiều cuộc đấu tranh nổ ra nhưng phần lớn chưa thành công.", "img": ""}, {"n": 5, "c": 3, "q": "Sự kiện mở đầu cho quá trình các nước phương Tây xâm lược các nước Đông Nam Á là", "o": ["Bồ Đào Nha xâm lược Ma-lắc-ca.", "Tây Ban Nha, Anh lập thương điếm ở In-đô-nê-xi-a.", "Thực dân Anh xâm nhập Mã Lai và Miến Điện.", "Thực dân Anh xâm nhập vào Xiêm."], "k": 0, "e": "Năm 1511, Bồ Đào Nha đánh chiếm Ma-lắc-ca.", "img": ""}, {"n": 6, "c": 4, "q": "Đến thế kỉ XVI, nhà Lê bắt đầu", "o": ["phát triển cực thịnh.", "phát triển không ổn định.", "khủng hoảng, suy thoái.", "phát triển ổn định."], "k": 2, "e": "Vua quan ăn chơi, nội bộ tranh giành quyền lực.", "img": ""}, {"n": 7, "c": 4, "q": "Năm 1527 đã diễn ra sự kiện lịch sử nào sau đây?", "o": ["Chiến tranh Nam – Bắc triều bùng nổ.", "Chính quyền Đàng Ngoài được thiết lập.", "Chính quyền Đàng Trong được thiết lập.", "Mạc Đăng Dung lập ra triều Mạc."], "k": 3, "e": "Mạc Đăng Dung ép vua Lê nhường ngôi.", "img": ""}, {"n": 8, "c": 4, "q": "Xung đột Nam – Bắc triều diễn ra giữa các thế lực phong kiến nào?", "o": ["Nhà Mạc với nhà Nguyễn.", "Nhà Mạc với nhà Lê.", "Nhà Lê với nhà Nguyễn.", "Nhà Trịnh với nhà Mạc."], "k": 1, "e": "Bắc triều là nhà Mạc, Nam triều là nhà Lê.", "img": ""}, {"n": 9, "c": 4, "q": "Năm 1533, ai là người vào Thanh Hoá, lập một người dòng dõi nhà Lê lên làm vua, lấy danh nghĩa “phù Lê diệt Mạc”?", "o": ["Lê Chiêu Thống.", "Nguyễn Hoàng.", "Nguyễn Kim.", "Trịnh Kiểm."], "k": 2, "e": "Nguyễn Kim lập Lê Trang Tông làm vua.", "img": ""}, {"n": 10, "c": 4, "q": "Con sông nào là ranh giới chia cắt Đàng Trong – Đàng Ngoài từ thế kỉ XVII đến cuối thế kỉ XVIII?", "o": ["Sông Bến Hải (Quảng Trị).", "Sông La (Hà Tĩnh).", "Sông Gianh (Quảng Bình).", "Sông Nhật Lệ (Quảng Bình)."], "k": 2, "e": "Sau chiến tranh Trịnh – Nguyễn, hai bên lấy sông Gianh làm ranh giới.", "img": ""}, {"n": 11, "c": 5, "q": "Ai là người lập ra dinh Thái Khang (nay thuộc tỉnh Khánh Hòa) vào năm 1653?", "o": ["Chúa Nguyễn Hoàng.", "Chúa Nguyễn Phúc Tần.", "Chúa Nguyễn Phúc Nguyên.", "Chúa Nguyễn Phúc Ánh."], "k": 1, "e": "Năm 1653 là thời chúa Nguyễn Phúc Tần (cầm quyền 1648 – 1687). Chúa Phúc Nguyên đã mất năm 1635. Bản đề khoanh C, em nên hỏi lại thầy cô.", "img": ""}, {"n": 12, "c": 5, "q": "Trong các thế kỷ XVI – XVIII, các chúa Nguyễn đã không thực hiện việc nào dưới đây?", "o": ["Xây dựng bộ máy chính quyền phong kiến ở Đàng Trong.", "Củng cố việc phòng thủ ở vùng đất Thuận – Quảng.", "Hòa hoãn với chúa Trịnh ở Đàng Ngoài.", "Thực hiện chính sách khai hoang, khai phá các vùng đất mới."], "k": 2, "e": "Hai họ Trịnh, Nguyễn đã đánh nhau nhiều lần trong thế kỉ XVII.", "img": ""}, {"n": 13, "c": 5, "q": "Sự kiện dinh Thái Khang được thành lập năm 1653 có ý nghĩa gì?", "o": ["Tạo tiền đề cho việc hình thành tỉnh Khánh Hòa ngày nay.", "Mở đầu cho việc khai phá vùng đất phía Nam.", "Hoàn thành việc khai phá vùng đất Nam Bộ ngày nay.", "Hoàn thành việc khai phá vùng đất phía Nam."], "k": 0, "e": "Dinh Thái Khang là tiền thân của tỉnh Khánh Hòa.", "img": ""}, {"n": 14, "c": 5, "q": "Phủ Gia Định được thành lập năm 1698 là dấu mốc quan trọng của người Việt vì", "o": ["đã khẳng định bước tiến của công cuộc khai phá vùng đất phía Nam.", "đã mở đầu công cuộc khai phá vùng đất phía Nam.", "đã hoàn thành công cuộc khai phá vùng đất phía Nam.", "đã hoàn thiện hệ thống chính quyền ở vùng đất phía Nam."], "k": 0, "e": "Chính quyền chúa Nguyễn được xác lập tại vùng Gia Định.", "img": ""}, {"n": 15, "c": 5, "q": "Hoạt động khai thác, thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của các chúa Nguyễn ở thế kỷ XVII – XVIII được thực hiện qua tổ chức nào?", "o": ["Các đội dân binh, thủy binh.", "Binh lính, nhân dân.", "Đội Hoàng Sa, đội Bắc Hải.", "Đội Hoàng Sa, Trường Sa."], "k": 2, "e": "Chúa Nguyễn lập đội Hoàng Sa và đội Bắc Hải.", "img": ""}, {"n": 16, "c": 6, "q": "Vào giữa thế kỷ XVIII, tình hình chính quyền phong kiến Đàng Ngoài có điểm gì nổi bật?", "o": ["Lâm vào khủng hoảng sâu sắc.", "Chính quyền được củng cố về mọi mặt.", "Vua Lê nắm thực quyền.", "Chúa Trịnh thực hiện các cải cách."], "k": 0, "e": "Khủng hoảng làm bùng nổ nhiều cuộc khởi nghĩa nông dân.", "img": ""}, {"n": 17, "c": 6, "q": "Cuộc khởi nghĩa do Hoàng Công Chất lãnh đạo đã xây dựng căn cứ ở đâu", "o": ["Sơn Tây (Hà Nội).", "Thanh Hóa.", "Điện Biên.", "Phú Thọ."], "k": 2, "e": "Hoàng Công Chất xây thành Bản Phủ ở Điện Biên.", "img": ""}, {"n": 18, "c": 6, "q": "Một trong các cuộc khởi nghĩa nông dân tiêu biểu ở Đàng Ngoài trong thế kỷ XVIII là", "o": ["khởi nghĩa Hoàng Công Chất.", "khởi nghĩa Hai Bà Trưng.", "khởi nghĩa Bà Triệu.", "khởi nghĩa Lý Bí."], "k": 0, "e": "Ba cuộc khởi nghĩa còn lại thuộc thời Bắc thuộc.", "img": ""}, {"n": 19, "c": 6, "q": "Cuộc khởi nghĩa do ai lãnh đạo đã xây dựng căn cứ ở Tam Đảo (Phú Thọ) rồi mở rộng hoạt động ra các trấn Sơn Tây, Tuyên Quang?", "o": ["Nguyễn Dương Hưng.", "Hoàng Công Chất.", "Nguyễn Hữu Cầu.", "Nguyễn Danh Phương."], "k": 3, "e": "Nguyễn Danh Phương chọn Tam Đảo làm căn cứ.", "img": ""}, {"n": 20, "c": 6, "q": "Cuộc khởi nghĩa nông dân nào diễn ra trong 10 năm (1741 – 1751) có địa bàn hoạt động chính là ở Đồ Sơn (Hải Phòng), Vân Đồn (Quảng Ninh) và tấn công uy hiếp kinh thành Thăng Long?", "o": ["Nguyễn Dương Hưng.", "Hoàng Công Chất.", "Nguyễn Hữu Cầu.", "Nguyễn Danh Phương."], "k": 2, "e": "Đây là khởi nghĩa Nguyễn Hữu Cầu.", "img": ""}],KEY='khtn8-su-hk1',L='ABCD';
+let S={a:{},w:[]},mode='all',round=[],tmp={},armed=false;
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ans=()=>mode==='all'?S.a:tmp,shown=()=>mode==='all'?Q:Q.filter(q=>round.includes(q.n));
+function card(q){
+ const c=ans()[q.n],done=c!==undefined;
+ return `<article id="c${q.n}"><h3>Câu ${q.n}. ${q.q}</h3>${q.img?`<img src="${q.img}" alt="Vặn đai ốc bằng cờ lê cán ngắn và cán dài">`:''}
+ ${q.o.map((o,i)=>`<button class="opt ${done?(i===q.k?'ok':i===c?'no':''):''}" data-n="${q.n}" data-i="${i}" ${done?'disabled':''}><b>${L[i]}.</b><span>${o}</span></button>`).join('')}
+ ${done?`<div class="ex"><b class="${c===q.k?'g':'r'}">${c===q.k?'✓ Đúng':'✗ Sai, đáp án đúng là '+L[q.k]}</b><div>${q.e}</div></div>`:''}</article>`}
+function top_(){
+ const a=ans(),l=shown(),d=l.filter(q=>a[q.n]!==undefined),g=d.filter(q=>a[q.n]===q.k).length;
+ $('stats').innerHTML=`<span class="stat g">Đúng: ${g}</span><span class="stat r">Sai: ${d.length-g}</span><span class="stat">Chưa làm: ${l.length-d.length}</span>${mode==='all'?`<span class="stat">Điểm: ${(g/2).toLocaleString('vi')}/10</span>`:''}`;
+ $('rev').textContent=`Ôn tập câu sai (${S.w.length})`;
+ $('all').className=mode==='all'?'on':'';$('rev').className=mode==='rev'?'on':'';
+ $('map').innerHTML=l.map(q=>`<button data-go="${q.n}" class="${a[q.n]===undefined?'':a[q.n]===q.k?'ok':'no'}">${q.n}</button>`).join('');
+ let end=$('end');if(end)end.remove();
+ if(mode==='rev'&&d.length===l.length){
+  $('list').insertAdjacentHTML('beforeend',`<article id="end">${!l.length?'Chưa có câu sai nào. Em hãy làm bài trước nhé.':S.w.length?`Còn ${S.w.length} câu chưa đúng. <button data-again>Làm lại các câu còn sai</button>`:'Em đã sửa đúng tất cả câu sai.'}</article>`)}
+}
+function render(){
+ let h='',c=0;for(const q of shown()){if(q.c!==c){c=q.c;h+=`<h2>${['Bài 4. Đông Nam Á (nửa sau XVI – giữa XIX)','Bài 5. Nam – Bắc triều và Trịnh – Nguyễn','Bài 6. Khai phá vùng đất phía Nam','Bài 7. Khởi nghĩa nông dân Đàng Ngoài'][c-3]}</h2>`}h+=card(q)}
+ $('list').innerHTML=h;top_()}
+function review(){mode='rev';round=[...S.w];tmp={};render();scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id!=='reset'){armed=false;$('reset').textContent='Làm lại từ đầu'}
+ if(b.dataset.n){const n=+b.dataset.n,i=+b.dataset.i,q=Q[n-1];ans()[n]=i;
+  S.w=S.w.filter(x=>x!==n);if(i!==q.k)S.w.push(n);save();$('c'+n).outerHTML=card(q);top_()}
+ else if(b.dataset.go)$('c'+b.dataset.go).scrollIntoView({behavior:'smooth'});
+ else if(b.id==='all'){mode='all';render();scrollTo(0,0)}
+ else if(b.id==='rev'||'again' in b.dataset)review();
+ else if(b.id==='reset'){if(!armed){armed=true;b.textContent='Bấm lần nữa để xoá kết quả';return}
+  armed=false;b.textContent='Làm lại từ đầu';S={a:{},w:[]};save();mode='all';render();scrollTo(0,0)}
+});
+const fit=()=>document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+8+'px');
+addEventListener('resize',fit);
+render();fit();
+</script></body></html>
