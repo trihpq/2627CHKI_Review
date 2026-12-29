@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcard Lịch sử 8</title>
+<meta name="claude:search" content="Bộ flashcard Lịch sử lớp 8, bài 4 đến bài 7. Chạm để lật thẻ, đánh dấu đã thuộc hoặc chưa thuộc, trộn thẻ và lọc theo bài.">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#16263d;--line:#c9d6e4;--blue:#1f5fbf;--okb:#e0f4e9;--nob:#fbe6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2a;--card:#182538;--ink:#e6edf7;--line:#33465f;--blue:#7fb0ff;--okb:#133b2c;--nob:#46202a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:auto;padding:16px max(14px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+h1{font-size:1.35rem;margin:0 0 12px}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row button{flex:1}
+.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+#card{display:block;width:100%;min-height:46vh;padding:22px;font-size:1.2rem;white-space:pre-line;border-radius:16px}
+#card.back{border-color:var(--blue);border-width:2px;font-size:1.08rem;text-align:left}
+small{display:block;opacity:.7;margin-bottom:10px;font-size:.8rem}
+</style></head><body><main>
+<h1>Flashcard Lịch sử 8 (Bài 4 – 7)</h1>
+<div class="row" id="tabs"></div><div id="info" aria-live="polite"></div>
+<button id="card"></button>
+<div class="row"><button id="no" style="background:var(--nob)">Chưa thuộc</button><button id="yes" style="background:var(--okb)">Đã thuộc</button></div>
+<div class="row"><button id="mix">Trộn thẻ</button><button id="reset">Học lại tất cả</button></div>
+</main><script>
+const D={4:`Sự kiện mở đầu phương Tây xâm lược Đông Nam Á?|Bồ Đào Nha đánh chiếm Ma-lắc-ca (1511).
+Vì sao Đông Nam Á bị phương Tây nhòm ngó?|Vị trí địa lí quan trọng, giàu tài nguyên.
+Thuộc địa của Hà Lan, Anh, Pháp, Tây Ban Nha?|Hà Lan: In-đô-nê-xi-a\nAnh: Ma-lai-xi-a, Mi-an-ma\nPháp: Việt Nam, Lào, Cam-pu-chia\nTây Ban Nha: Phi-líp-pin
+Nước nào không bị biến thành thuộc địa?|Xiêm (Thái Lan), nhưng vẫn lệ thuộc vào phương Tây.
+Chính sách cai trị về chính trị?|Mua chuộc tầng lớp trên; quan chức thực dân nắm bộ máy; “chia để trị”.
+Chính sách kinh tế của thực dân?|Vơ vét, bóc lột; cướp ruộng đất lập đồn điền; mở đường giao thông để khai thác và đàn áp.
+Chính sách văn hoá của thực dân?|Du nhập văn hoá phương Tây, làm xói mòn văn hoá truyền thống; nô dịch, ngu dân.
+Xã hội Đông Nam Á phân hoá thế nào?|Một bộ phận quý tộc cấu kết với thực dân; nông dân bị bần cùng; xuất hiện tư sản, tiểu tư sản, công nhân.
+Các cuộc đấu tranh tiêu biểu ở In-đô-nê-xi-a?|Tơ-ru-nô Giê-giô, Su-ra-pa-tít, Đi-pô-nê-gô-rô (1825 – 1830).
+Kết quả đấu tranh chống thực dân thời kì này?|Phần lớn bị đàn áp bằng vũ lực và thất bại.`,
+5:`Biểu hiện nhà Lê khủng hoảng đầu thế kỉ XVI?|Các phe phái tranh chấp quyết liệt; khởi nghĩa nông dân nổ ra.
+Năm 1527?|Mạc Đăng Dung ép vua Lê nhường ngôi, lập triều Mạc.
+Năm 1533?|Nguyễn Kim lập người dòng dõi nhà Lê làm vua, “phù Lê diệt Mạc” (Nam triều).
+Xung đột Nam – Bắc triều: ai với ai, khi nào, kết cục?|Nhà Mạc với nhà Lê, 1533 – 1592. Nam triều chiếm Thăng Long, nhà Mạc chạy lên Cao Bằng.
+Hệ quả của xung đột Nam – Bắc triều?|Đất nước bị chia cắt, làng mạc bị tàn phá, kinh tế đình trệ, dân khổ cực.
+Sau khi Nguyễn Kim mất (1545), ai nắm quyền?|Con rể là Trịnh Kiểm.
+Xung đột Trịnh – Nguyễn diễn ra thế nào?|1627 – 1672, giao tranh 7 lần, không phân thắng bại.
+Ranh giới Đàng Trong – Đàng Ngoài?|Sông Gianh (Quảng Bình).
+Hệ quả của xung đột Trịnh – Nguyễn?|Chia cắt đất nước, hao người tốn của; mặt khác thúc đẩy khai phá phía Nam.`,
+6:`Năm 1558?|Nguyễn Hoàng vào trấn thủ Thuận Hoá.
+Các mốc 1611, 1653, 1698, 1757?|1611: phủ Phú Yên\n1653: dinh Thái Khang (Khánh Hoà)\n1698: phủ Gia Định\n1757: hoàn thiện chính quyền ở Nam Bộ
+Chính sách khai phá của chúa Nguyễn?|Khuyến khích khai hoang, cấp nông cụ, giảm thuế; đào kênh, lập thương cảng; hoàn thiện chính quyền.
+Chúa Nguyễn thực thi chủ quyền Hoàng Sa, Trường Sa bằng cách nào?|Lập đội Hoàng Sa và đội Bắc Hải.
+Đội Hoàng Sa làm gì?|Tháng 2 đi, tháng 8 về; thu lượm hàng hoá tàu đắm, khai thác hải sản.
+Ý nghĩa hoạt động của đội Hoàng Sa, Bắc Hải?|Khẳng định việc xác lập và thực thi chủ quyền liên tục của Việt Nam; là bằng chứng lịch sử.
+Kết quả, ý nghĩa của công cuộc khai phá phía Nam?|Mở rộng lãnh thổ, ruộng đất và dân cư tăng, hình thành trung tâm buôn bán, văn hoá phát triển.`,
+7:`Bối cảnh Đàng Ngoài giữa thế kỉ XVIII?|Vua Lê bù nhìn, phủ chúa ăn chơi; địa chủ lấn ruộng; mất mùa, thuế nặng, dân khổ cực.
+Khởi nghĩa Hoàng Công Chất?|1739 – 1769. Căn cứ ở Điện Biên, góp phần bảo vệ biên giới Tây Bắc.
+Khởi nghĩa Nguyễn Danh Phương?|1740 – 1751. Căn cứ Tam Đảo, lan ra Sơn Tây, Tuyên Quang.
+Khởi nghĩa Nguyễn Hữu Cầu?|1741 – 1751. Đồ Sơn, Vân Đồn; uy hiếp Thăng Long.
+Kết quả phong trào nông dân Đàng Ngoài?|Đều thất bại.
+Ý nghĩa và tác động của phong trào?|Thể hiện ý chí chống áp bức; buộc chúa Trịnh khuyến khích khai hoang, đưa dân về quê; đẩy chính quyền Lê – Trịnh vào khủng hoảng; tạo thuận lợi cho Tây Sơn.`};
+const C=Object.entries(D).flatMap(([b,t])=>t.split('\n').reduce((a,l)=>{l.includes('|')?a.push(l):a[a.length-1]+='\n'+l;return a},[]).map(l=>{const [q,a]=l.split('|');return{b,q,a}}));
+const $=i=>document.getElementById(i),KEY='su8-flash';let known=[],bai='all',deck=[],flip=false;
+try{known=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}};
+const pool=()=>C.filter(c=>bai==='all'||c.b===bai);
+function start(){deck=pool().filter(c=>!known.includes(c.q));flip=false;show()}
+function show(){const c=deck[0],p=pool(),el=$('card');
+ $('tabs').innerHTML=['all','4','5','6','7'].map(x=>`<button data-b="${x}" class="${x===bai?'on':''}">${x==='all'?'Tất cả':'Bài '+x}</button>`).join('');
+ $('info').textContent=`Đã thuộc ${p.filter(x=>known.includes(x.q)).length}/${p.length} thẻ`;
+ el.className=flip?'back':'';el.textContent='';
+ const s=document.createElement('small');s.textContent=c?`Bài ${c.b} · ${flip?'Đáp án':'Chạm để lật'}`:'';
+ el.append(s,c?(flip?c.a:c.q):'Bạn đã thuộc hết phần này!');$('yes').disabled=$('no').disabled=!c}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.b){bai=b.dataset.b;return start()}
+ if(b.id==='card')flip=!flip;
+ else if(b.id==='yes'){known.push(deck.shift().q);save();flip=false}
+ else if(b.id==='no'){deck.push(deck.shift());flip=false}
+ else if(b.id==='mix'){for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}flip=false}
+ else if(b.id==='reset'){const q=pool().map(c=>c.q);known=known.filter(x=>!q.includes(x));save();return start()}
+ show()});
+start();
+</script></body></html>
