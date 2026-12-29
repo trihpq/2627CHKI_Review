@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcard Sông ngòi – Địa lí 8</title>
+<meta name="claude:search" content="Bộ flashcard Địa lí lớp 8 về hệ thống sông Hồng và sông Mê Công. Chạm để lật thẻ, đánh dấu đã thuộc, trộn thẻ.">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f8;--card:#fff;--ink:#16263d;--line:#c9d6e4;--blue:#1f5fbf;--okb:#e0f4e9;--nob:#fbe6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2a;--card:#182538;--ink:#e6edf7;--line:#33465f;--blue:#7fb0ff;--okb:#133b2c;--nob:#46202a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:auto;padding:16px max(14px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+h1{font-size:1.35rem;margin:0 0 12px}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row button{flex:1}
+.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+#card{display:block;width:100%;min-height:46vh;padding:22px;font-size:1.2rem;white-space:pre-line;border-radius:16px}
+#card.back{border-color:var(--blue);border-width:2px;font-size:1.08rem;text-align:left}
+small{display:block;opacity:.7;margin-bottom:10px;font-size:.8rem}
+</style></head><body><main>
+<h1>Flashcard Địa lí 8: Sông Hồng và Mê Công</h1>
+<div class="row" id="tabs"></div><div id="info" aria-live="polite"></div>
+<button id="card"></button>
+<div class="row"><button id="no" style="background:var(--nob)">Chưa thuộc</button><button id="yes" style="background:var(--okb)">Đã thuộc</button></div>
+<div class="row"><button id="mix">Trộn thẻ</button><button id="reset">Học lại tất cả</button></div>
+</main><script>
+const D={'Chung':`Nước ta có khoảng bao nhiêu sông dài trên 10 km?|Khoảng 2360 sông.
+Đặc điểm mạng lưới sông ngòi nước ta?|Dày đặc, phân bố rộng khắp cả nước.
+Sông ngòi nước ta chảy theo hai hướng chính nào?|Tây bắc – đông nam và vòng cung.
+Chế độ nước sông ngòi phụ thuộc chủ yếu vào gì?|Chế độ mưa.
+Sông ngòi nước ta có mấy mùa nước?|Hai mùa: mùa lũ và mùa cạn.
+Lượng nước và phù sa của sông ngòi nước ta?|Nhiều nước, giàu phù sa.
+Giữa sông Hồng và sông Mê Công, hệ thống nào lớn hơn ở nước ta?|Hệ thống sông Mê Công.
+Ý nghĩa của việc sử dụng tổng hợp nước ở lưu vực sông?|Dùng nước hợp lí, đáp ứng phát triển kinh tế, tăng hợp tác giữa các địa phương.`,
+'Sông Hồng':`Mùa lũ sông Hồng phù hợp với mùa nào?|Mùa mưa.
+Mùa lũ và mùa cạn của sông Hồng kéo dài bao nhiêu tháng?|Mùa lũ 5 tháng, mùa cạn 7 tháng.
+Các phụ lưu lớn và dòng chính sông Hồng tạo thành gì?|Một mạng lưới sông hình nan quạt.
+Hệ thống sông tiêu biểu cho sông ngòi Bắc Bộ?|Hệ thống sông Hồng.
+Sông Hồng lớn thứ mấy ở nước ta?|Thứ hai, sau hệ thống sông Mê Công.
+Chiều dài dòng chính sông Hồng trên lãnh thổ Việt Nam?|556 km.
+Hai phụ lưu chính của sông Hồng?|Sông Đà và sông Lô.
+Mạng lưới sông Hồng có hình gì, hội tụ ở đâu?|Hình nan quạt, hội tụ tại Việt Trì (Phú Thọ).
+Mùa lũ của sông Hồng?|Tháng 6 đến tháng 10, chiếm khoảng 75% lượng nước cả năm.
+Mùa cạn của sông Hồng?|Tháng 11 đến tháng 5 năm sau, chiếm khoảng 25% lượng nước cả năm.
+Vì sao sông Hồng dễ gây lũ lụt?|Mạng lưới hình nan quạt nên khi mưa lớn, nước tập trung nhanh.`,
+'Sông Mê Công':`Sông Tiền và sông Hậu được chia ra thành gì?|Nhiều sông nhỏ cùng hệ thống kênh rạch chằng chịt.
+Mùa lũ và mùa cạn của sông Mê Công kéo dài bao nhiêu tháng?|Mùa lũ 5 tháng, mùa cạn 7 tháng.
+Hồ nào giúp điều tiết nước sông Mê Công?|Hồ Tôn-lê Sáp ở Cam-pu-chia.
+Sông Mê Công chảy qua mấy quốc gia?|6 quốc gia.
+Chiều dài sông Mê Công trên lãnh thổ Việt Nam?|Hơn 230 km.
+Số phụ lưu ở Việt Nam và phụ lưu lớn nhất?|286 phụ lưu, lớn nhất là sông Srê Pôk.
+Mạng lưới sông Mê Công có hình gì?|Hình lông chim.
+Hai chi lưu lớn ở Việt Nam?|Sông Tiền và sông Hậu.
+Mùa lũ của sông Mê Công?|Tháng 7 đến tháng 11, chiếm khoảng 80% lượng nước cả năm.
+Mùa cạn của sông Mê Công?|Tháng 12 đến tháng 6 năm sau, chiếm khoảng 20% lượng nước cả năm.
+Vì sao lũ sông Mê Công lên và xuống chậm?|Mạng lưới hình lông chim và được hồ Tôn-lê Sáp (Cam-pu-chia) điều tiết.`};
+const C=Object.entries(D).flatMap(([b,t])=>t.split('\n').reduce((a,l)=>{l.includes('|')?a.push(l):a[a.length-1]+='\n'+l;return a},[]).map(l=>{const [q,a]=l.split('|');return{b,q,a}}));
+const $=i=>document.getElementById(i),KEY='dia8-flash-song';let known=[],bai='all',deck=[],flip=false;
+try{known=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}};
+const pool=()=>C.filter(c=>bai==='all'||c.b===bai);
+function start(){deck=pool().filter(c=>!known.includes(c.q));flip=false;show()}
+function show(){const c=deck[0],p=pool(),el=$('card');
+ $('tabs').innerHTML=['all',...Object.keys(D)].map(x=>`<button data-b="${x}" class="${x===bai?'on':''}">${x==='all'?'Tất cả':x}</button>`).join('');
+ $('info').textContent=`Đã thuộc ${p.filter(x=>known.includes(x.q)).length}/${p.length} thẻ`;
+ el.className=flip?'back':'';el.textContent='';
+ const s=document.createElement('small');s.textContent=c?`${c.b} · ${flip?'Đáp án':'Chạm để lật'}`:'';
+ el.append(s,c?(flip?c.a:c.q):'Bạn đã thuộc hết phần này!');$('yes').disabled=$('no').disabled=!c}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.b){bai=b.dataset.b;return start()}
+ if(b.id==='card')flip=!flip;
+ else if(b.id==='yes'){known.push(deck.shift().q);save();flip=false}
+ else if(b.id==='no'){deck.push(deck.shift());flip=false}
+ else if(b.id==='mix'){for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}flip=false}
+ else if(b.id==='reset'){const q=pool().map(c=>c.q);known=known.filter(x=>!q.includes(x));save();return start()}
+ show()});
+start();
+</script></body></html>
